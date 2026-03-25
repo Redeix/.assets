@@ -1,0 +1,21 @@
+name: Sync Labels and Projects
+run-name: "🔄 Sync Labels & Projects"
+
+on:
+  project_card:
+    types: [created, moved, converted, deleted]
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled]
+
+jobs:
+
+
+  sync-projects-to-labels:
+    name: "📋 Projects → Labels"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Auto card labeler
+        uses: Xikaro/sync-card-labeler@v3.0.2
